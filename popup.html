@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>每日签到答题助手</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon48.png" alt="" width="32" height="32">
+  <div>
+    <h1>每日签到答题助手</h1>
+    <p id="account">读取状态中…</p>
+  </div>
+</header>
+
+<section class="cards">
+  <div class="card">
+    <div class="card-title">今日签到</div>
+    <div class="card-status" id="checkin-status">—</div>
+  </div>
+  <div class="card">
+    <div class="card-title">今日答题</div>
+    <div class="card-status" id="quiz-status">—</div>
+  </div>
+</section>
+
+<p id="phase" class="message" hidden></p>
+<p id="message" class="message"></p>
+
+<section id="quiz-picker" hidden>
+  <p class="picker-title">今日题目（题库没把握，你来选，选对会自动记下来）：</p>
+  <p id="quiz-question" class="picker-question"></p>
+  <div id="quiz-options"></div>
+</section>
+
+<div class="actions">
+  <button id="run-now" type="button">立即运行一次</button>
+  <a href="https://www.1point3acres.com/next/daily-checkin" target="_blank" rel="noreferrer">打开签到页</a>
+  <a href="https://www.1point3acres.com/next/daily-question" target="_blank" rel="noreferrer">打开答题页</a>
+</div>
+
+<section class="schedule">
+  <label for="daily-time">每日自动运行时间</label>
+  <input type="time" id="daily-time" value="08:05">
+  <span id="next-run"></span>
+</section>
+
+<footer id="meta"></footer>
+<script src="popup.js"></script>
+</body>
+</html>
