@@ -1,0 +1,58 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "每日签到答题助手"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://www.1point3acres.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "每天自动完成一亩三分地的签到和每日答题，装上即忘。用浏览器现成登录状态，不存密码，不接 AI。第三方工具，非官方出品。",
+  "host_permissions": [
+    "https://www.1point3acres.com/*",
+    "https://trpc.1point3acres.com/*",
+    "https://api.1point3acres.com/*",
+    "https://challenges.cloudflare.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "每日签到答题助手",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "version": "0.1.7",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "turnstile-inject.js"
+      ],
+      "matches": [
+        "https://www.1point3acres.com/*"
+      ]
+    }
+  ]
+}
