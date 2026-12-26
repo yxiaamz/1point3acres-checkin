@@ -77,7 +77,7 @@
 开发者注册已完成。上传包：固定名 `1point3acres-checkin-extension.zip`（包内 manifest v0.1.9）。
 截图：`store-assets/screenshot-1-popup.png`、`store-assets/screenshot-2-features.png`（均为 1280x800）。
 商店图标：`icons/icon128.png`。
-隐私政策 URL：见下方「隐私政策 URL」一行（仓库公开后填）。
+隐私政策 URL：https://yxiaamz.github.io/1point3acres-checkin/privacy.html
 
 ### 商品详情页
 
@@ -103,4 +103,4 @@
 
 ### 隐私政策 URL
 
-（仓库公开并验证后填入）
+https://yxiaamz.github.io/1point3acres-checkin/privacy.html （已验证 200 可打开；仓库已公开，GitHub Pages 已启用）
