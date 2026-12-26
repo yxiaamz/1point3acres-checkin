@@ -44,7 +44,7 @@
     "alarms",
     "notifications"
   ],
-  "version": "0.1.7",
+  "version": "0.1.8",
   "web_accessible_resources": [
     {
       "resources": [
