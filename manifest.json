@@ -44,14 +44,14 @@
     "alarms",
     "notifications"
   ],
-  "version": "0.1.8",
+  "version": "0.1.9",
   "web_accessible_resources": [
     {
-      "resources": [
-        "turnstile-inject.js"
-      ],
       "matches": [
         "https://www.1point3acres.com/*"
+      ],
+      "resources": [
+        "turnstile-inject.js"
       ]
     }
   ]
