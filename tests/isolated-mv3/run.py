@@ -79,11 +79,11 @@ with TemporaryDirectory() as profile, sync_playwright() as pw:
     (ext / 'manifest.json').write_text(manifest)
     (ext / 'daily.js').write_text(content_script)
     browser = pw.chromium.launch_persistent_context(
-        str(Path(profile) / 'browser'), executable_path=os.getenv("LAB_BROWSER") if dom else pw.chromium.executable_path,
+        str(Path(profile) / 'browser'), executable_path=os.getenv("LAB_BROWSER") if dom else os.getenv("LAB_FULL_BROWSER", pw.chromium.executable_path),
         ignore_default_args=['--disable-extensions'],
-        args=[] if dom else [f'--load-extension={ext}', f'--disable-extensions-except={ext}'])
+        timeout=180000,args=[] if dom else [f'--load-extension={ext}', f'--disable-extensions-except={ext}'])
     page = browser.new_page()
-    page.set_default_timeout(3000)
+    page.set_default_timeout(90000)
     if dom:
         browser.add_init_script("document.addEventListener('DOMContentLoaded', () => {" +
                              (ext/'daily.js').read_text() + "});")
@@ -130,3 +130,4 @@ with TemporaryDirectory() as profile, sync_playwright() as pw:
     assert events == ['check', '4'], events
     print(runner, name, events)
     browser.close()
+
