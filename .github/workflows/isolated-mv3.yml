@@ -2,12 +2,12 @@ name: Isolated MV3
 on:
   push:
     branches: [test/isolated-mv3-1229]
-    paths: ['tests/isolated-mv3/**']
+    paths: ['tests/isolated-mv3/**', '.github/workflows/isolated-mv3.yml']
 permissions:
   contents: read
 jobs:
   extension:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
